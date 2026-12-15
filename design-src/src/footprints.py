@@ -3,7 +3,8 @@
 Geometry sources (read as data, not run):
 - Choc hotswap socket pads/holes: ergogen 4.3.0 built-in choc.js and ceoloide switch_choc_v1_v2.js
   (both give holes at (0,-5.95) and (5,-3.75) d3.0, pads 2.6x2.6 at (-3.275,-5.95) and (8.275,-3.75)).
-  Choc V2 centre hole 5.0 mm and corner peg hole d1.6 at (-5,5.15) for back side: ceoloide.
+  Choc V2 centre hole 5.0 mm: ceoloide, confirmed by Kailh drawing CPG1353S01D01-21 (Purple Iris).
+  Corner peg hole: 2x1.5 mm slot at (-5,5.15), long side along y, from that drawing (Pattern Side).
 - XIAO nRF52840 Plus pads: Seeed OSHW-XIAO-Series KiCad library XIAO-nRF52840-Plus-SMD.
 - nice!view header order MOSI,SCK,VCC,GND,CS and 14x36 outline: ceoloide display_nice_view.js.
 """
@@ -36,7 +37,7 @@ def choc_v2_hotswap():
     s += npth(0, 0, 5.0)            # Choc V2 centre post (V1 would be 3.4)
     s += npth(5.5, 0, 1.9)          # V1 side legs (kept so V1 also fits)
     s += npth(-5.5, 0, 1.9)
-    s += npth(-5, 5.15, 1.6)        # V2 corner peg (back-side variant)
+    s += '  (pad "" np_thru_hole oval (at -5 5.15) (size 1.5 2) (drill oval 1.5 2) (layers "*.Cu" "*.Mask"))\n'  # V2 corner peg slot 2x1.5 (Kailh drawing)
     s += npth(0, -5.95, 3.0)        # socket holes (back side)
     s += npth(5, -3.75, 3.0)
     s += '  (pad "1" smd rect (at -3.275 -5.95) (size 2.6 2.6) (layers "B.Cu" "B.Paste" "B.Mask"))\n'

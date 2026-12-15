@@ -3,7 +3,7 @@
 まだ何も発注していません。
 
 ## 中身
-- [pcb/left/](../pcb/left/), [pcb/right/](../pcb/right/): KiCad 9 の基板データ（`.kicad_pcb`）、製造用ガーバー一式の zip（`*_gerber.zip`）、表裏の図（svg）、DRC 結果（`drc.txt`）
+- [pcb/left/](../pcb/left/), [pcb/right/](../pcb/right/): KiCad 9 の基板データ（`.kicad_pcb`）、製造用ガーバー一式の zip（`*_gerber.zip`）、表裏の図（svg）、全体の図（`*_preview.png`）、DRC 結果（`drc.txt`）
 - [case/](../case/): 3Dプリント用 STL と、寸法を変えられる OpenSCAD の元データ（`.scad`）。左は1個、右は2個（part1 がXIAO側、part2 が外側）
 - [docs/BOM.md](BOM.md): 部品リスト
 - [design-src/](../design-src/): データを作り直すためのスクリプトと自作フットプリント
@@ -21,6 +21,13 @@
 - 電源スイッチは上端（ケースの切り欠きから操作）。電池用コネクタは裏面
 - リセットは XIAO 本体のボタンを使う（外付けのリセットボタンはなし）
 - ネジ穴 M2 各8か所。キーの間で、スイッチ本体から0.3mm以上離れた所だけを選んだ
+
+### スイッチ穴を公式図面に合わせた（2026-12-16）
+- 照合した図面: Kailh の公式図面 PG1353（料号 CPG1353S01D01-21、Purple Iris）の Recommended PCB Layout（Pattern Side）。図面そのものは Kailh のものなので、このレポには入れていない。Purple Iris 以外の Choc V2 も同じ穴で使える前提の図（図中の注記「此孔开成此形状便于所有此系列轴共用」＝この形の穴にするとこのシリーズの軸すべてで共用できる）
+- 中心穴 ø5.00、足の穴2つ、ソケット位置は、今までの基板と0.05mm以内で一致していた（変更なし）
+- 変えたのは角の突起用の穴だけ: ø1.6 の丸穴 → 図面どおり 2×1.5mm の長穴（めっきなし）。位置は同じ (-5, 5.15)、長い方が基板の上下方向。左38個・右43個すべて
+- 長穴が丸穴より上下に0.2mmずつ伸びたので、近くを通っていた配線が近すぎになった。左右とも配線を全部引き直した（Freerouting、配線もれ0）。そのあと ENC1 の GND 足をベタに直結、左の ENC_B の短い配線2本を 0.19mm に細くして、DRC エラー0（左右とも）
+- ガーバーの穴データでは長穴は 1.5mm ドリルで0.5mm動かす形（G85）で入っている
 
 ## ピン割り当て（ZMK 用、COL2ROW）
 | 役割 | 左 | 右 |
@@ -64,12 +71,12 @@ ROW5 はサイドの3キー、エンコーダーの押し込み、行に入り�
 | 9度 | 14.8mm | 28.5mm | 13.9mm |
 
 - 脚は外側だけに付くので、電池・nice!view・ノブ・USB-C の穴の位置は変わらない。傾けると奥にあるノブと画面がそのぶん高くなる
-- Mint60 の傾斜角は、公式のリポジトリ、作者のビルドガイド、遊舎工房の商品ページには数字が書かれていなかった
+- Mint60 の傾斜角は、公式のリポジトリ、Mint60 の作者のビルドガイド、遊舎工房の商品ページには数字が書かれていなかった
 - Phantom60+ の作者が使っている Mint60 は、奥にアクリル2枚分を足して傾けている。アクリルの厚さは個人の計測記事（zenn.dev/riontomys「キーボードのモデル別高さのサンプル」）で2mm、同じ表で Mint60 の高さは最低25.0mm・最高29.0mm（差4mm＝2枚分と一致）。奥行きを約95〜110mm とすると atan(4/奥行き) で約2.1〜2.4度 → 2.5度の脚を追加。奥行きと板の厚さは公式資料では未確認
 
 ## まだ確かめていないこと（作る前に確認）
-- Choc V2 の中心穴を5.0mmにしたのは、公開されている別のフットプリント（ceoloide）に合わせたため。公式図面では未確認
-- nice!view のピン順（MOSI, SCK, VCC, GND, CS）も同じく公開フットプリントからで、公式資料では未確認
+（Choc V2 の中心穴 5.0mm は 2026-12-16 に公式図面 ø5.00 で確認済み。上の「スイッチ穴を公式図面に合わせた」を参照）
+- nice!view のピン順（MOSI, SCK, VCC, GND, CS）は公開されているフットプリントに合わせたもので、公式資料では未確認
 - nice!view をピンが上に来る向きで付けるので、表示が逆さまになる場合はファームウェア側で回す必要があるかもしれない
 - 電池 DTP443442(PHR) のコネクタの赤黒の向き。基板側は1番ピンがプラス
 - XIAO nRF52840 Plus 用の ZMK のボード指定（xiao_ble として使えるか）
@@ -81,7 +88,8 @@ ROW5 はサイドの3キー、エンコーダーの押し込み、行に入り�
 どれも `design-src/` フォルダの中で実行します。出力は `design-src/out/` に出るので、できたものを `pcb/`・`case/` にコピーします（`out/` はレポに入れていません）。
 
 1. `python3 src/layout.py` → `src/route_outline.py` → `src/final_outline.py` → `src/footprints.py`（shapely が必要）
-2. KiCad 9 の Python で `src/build_pcb.py left`（right も）→ `build/*.dsn` を Freerouting で配線 → `src/finish_pcb.py left` → `src/export.sh left`（`export.sh` は KiCad の Docker コンテナの中で、`design-src` を `/work` に置いて動かす前提）
+2. KiCad 9 の Python で `src/build_pcb.py left`（right も）→ `build/*.dsn` を Freerouting で配線 → `src/finish_pcb.py left` → `src/post_fix.py left` → `src/export.sh left`（`finish_pcb.py`・`post_fix.py`・`export.sh` は KiCad の Docker コンテナの中で、`design-src` を `/work` に置いて動かす前提）
+   - 長穴は KiCad の DSN 書き出しで配線禁止の形にならないので、今回は `build/route/*.dsn`（長穴の所を幅2.1mmの配線禁止にしたもの）で配線した。作り直すときはこの DSN を使う
 3. `python3 src/case.py`（OpenSCAD が必要）
 4. `python3 src/legs.py`（傾斜の脚、OpenSCAD が必要）
 5. `python3 src/render_scene.py` → `render/scene.scad` を OpenSCAD で開くと完成イメージになる（[images/finished_scene.scad](../images/finished_scene.scad) はこれをレポ内のケースSTLを読む形にしたもの）
