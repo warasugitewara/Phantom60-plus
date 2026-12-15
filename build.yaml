@@ -4,17 +4,22 @@
 # Two sets of firmware:
 #   phantom60plus_left / _right            : normal (ZMK default debounce, 5 ms press / 5 ms release)
 #   phantom60plus_left_game / _right_game  : for games (press 1 ms, release 5 ms; see docs/zmk.md)
+# The left half (central) also has ZMK Studio, so the keymap can be changed from a PC
+# without rebuilding (see docs/zmk.md). Studio only goes on the central half.
 ---
 include:
   - board: xiao_ble//zmk
     shield: phantom60plus_left nice_view
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: phantom60plus_left
   - board: xiao_ble//zmk
     shield: phantom60plus_right nice_view
     artifact-name: phantom60plus_right
   - board: xiao_ble//zmk
     shield: phantom60plus_left nice_view
-    cmake-args: -DCONFIG_ZMK_KSCAN_DEBOUNCE_PRESS_MS=1 -DCONFIG_ZMK_KSCAN_DEBOUNCE_RELEASE_MS=5
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_KSCAN_DEBOUNCE_PRESS_MS=1 -DCONFIG_ZMK_KSCAN_DEBOUNCE_RELEASE_MS=5
     artifact-name: phantom60plus_left_game
   - board: xiao_ble//zmk
     shield: phantom60plus_right nice_view

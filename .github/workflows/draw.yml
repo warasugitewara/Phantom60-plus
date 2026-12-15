@@ -1,0 +1,49 @@
+name: Draw keymap
+
+# Draws the keymap picture with keymap-drawer and keeps it as a download (artifact).
+# It does not commit anything. To update images/keymap.svg in the repository,
+# run keymap-drawer/draw.sh on your PC (or take the file from this job) and commit it.
+
+on:
+  push:
+    paths:
+      - "config/*.keymap"
+      - "boards/shields/phantom60plus/phantom60plus-layouts.dtsi"
+      - "keymap-drawer/**"
+      - ".github/workflows/draw.yml"
+  pull_request:
+    paths:
+      - "config/*.keymap"
+      - "boards/shields/phantom60plus/phantom60plus-layouts.dtsi"
+      - "keymap-drawer/**"
+      - ".github/workflows/draw.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install keymap-drawer
+        run: pip install keymap-drawer==0.23.0
+      - name: Draw
+        run: sh keymap-drawer/draw.sh
+      - name: Check that images/keymap.svg is up to date
+        run: |
+          if git diff --quiet -- images/keymap.svg keymap-drawer/phantom60plus.yaml; then
+            echo "images/keymap.svg is up to date."
+          else
+            echo "::warning title=Keymap picture is out of date::Run keymap-drawer/draw.sh and commit images/keymap.svg (or use the file in this job's artifact)."
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keymap-drawing
+          path: |
+            images/keymap.svg
+            keymap-drawer/phantom60plus.yaml

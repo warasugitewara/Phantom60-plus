@@ -1,0 +1,16 @@
+# keymap-drawer settings for Phantom60+ (used by .github/workflows/draw.yml).
+# Only the labels below differ from keymap-drawer's defaults.
+# Labels are ASCII so the picture looks the same on every PC.
+# UNLOCK = ZMK Studio unlock, BOOT = bootloader (write mode), FKEY = hold for F1-F12.
+parse_config:
+  raw_binding_map:
+    "&bootloader": "BOOT"
+    "&sys_reset": "RESET"
+    "&studio_unlock": "UNLOCK"
+    "&kp C_MUTE": "MUTE"
+    "&kp C_PP": "PLAY"
+    "&mo FKEY": "FKEY"
+    "&mo SYS": "Fn"
+  trans_legend:
+    t: "▽"
+    type: trans
