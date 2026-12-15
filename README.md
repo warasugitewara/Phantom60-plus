@@ -18,11 +18,11 @@ Mint60 風の 60% 配列を真ん中で左右に分けて、キーを足した�
 | 横長キー | スペース・Enter・右Shift・BackSpace は2つに分割（最大1.75u、スタビライザー不要） |
 | マイコン | Seeed Studio XIAO nRF52840 Plus（左右に1個ずつ） |
 | スイッチ | Kailh Choc V2 互換（ロープロファイル）、ホットスワップ。使う予定なのは Kailh Purple Iris（[下を参照](#使う予定のスイッチ)） |
-| ファームウェア | ZMK |
+| ファームウェア | ZMK。普段用と、キーの反応待ちを短くしたゲーム用の2種類を GitHub Actions でビルド（[docs/zmk.md](docs/zmk.md#ゲーム向けの設定入力の遅れ)） |
 | 画面 | nice!view を左右に1枚ずつ（電池残量など） |
 | ノブ | EC11 互換のロータリーエンコーダー（押せる）を左右に1個ずつ |
 | 電池 | 640mAh（DTP443442）を左右に1個ずつ |
-| 接続 | 左右間は無線。左を USB-C で PC につなぐと有線でも使える |
+| 接続 | 左右間は無線。左を USB-C で PC につなぐと有線（1000Hz）でも使える |
 | ケース | 3D プリント（Ender 3 の 220×220mm で刷れる大きさ）。右は2個に分けてアリ溝＋接着でつなぐ |
 | 傾斜 | 差し替え式の脚で 2.5・3・5・7・9 度（2.5度が Mint60 に近い） |
 
@@ -86,7 +86,7 @@ Mint60 風の 60% 配列を真ん中で左右に分けて、キーを足した�
 | [case/tilt/](case/tilt/) | 傾斜の脚。角度ごとに左1本・右2本（例: 5度なら `legs_*_5deg.stl` の3本） | 傾斜を付けるとき |
 | [images/](images/) | 完成イメージ、配列の叩き台、傾斜の比較図。`finished_scene.scad` は完成イメージの元データ | 見た目を見るとき |
 | [design-src/](design-src/) | 基板・ケース・脚を作り直すためのスクリプトと自作フットプリント | 設計を変えるとき |
-| [docs/zmk.md](docs/zmk.md) | ZMK の設定の説明（ボードの指定、ピン、仮のキーマップ、書き込み方） | ファームを触るとき |
+| [docs/zmk.md](docs/zmk.md) | ZMK の設定の説明（ボードの指定、ピン、仮のキーマップ、書き込み方、ゲーム向けの設定） | ファームを触るとき |
 | [config/](config/), [boards/](boards/), [build.yaml](build.yaml) | ZMK の設定一式（キーマップは `config/`、キーボードの定義は `boards/`）。GitHub Actions でビルドされる | キーマップを変えるとき |
 
 ## 作るときの流れ（予定）
@@ -98,6 +98,11 @@ Mint60 風の 60% 配列を真ん中で左右に分けて、キーを足した�
 5. ZMK の設定（キーの役割、レイヤー、ノブ、画面）
 
 ピン割り当ては [docs/pcb-case-README.md](docs/pcb-case-README.md#ピン割り当てzmk-用col2row) にあります。ZMK の設定は骨組みができていて、GitHub Actions で左右のビルドが通ります（キーマップは仮。[docs/zmk.md](docs/zmk.md)）。
+
+## Special thanks
+
+- [Mint60](https://github.com/eucalyn/mint60)（設計: [Eucalyn](https://github.com/eucalyn) さん）: 配列と傾斜の元にさせてもらいました。Phantom60+ は Mint60 を参考にした個人の作品で、Mint60 の公式のものではありません
+- [Anthropic](https://www.anthropic.com/) さん: Claude Duet の体験クレジットのおかげで、設計からファームの骨組みまで一気に進められました。ありがとう！
 
 ## ライセンス
 
