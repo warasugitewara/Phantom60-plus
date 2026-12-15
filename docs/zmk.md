@@ -8,7 +8,7 @@
 
 | 場所 | 中身 |
 |---|---|
-| [build.yaml](../build.yaml) | 何をビルドするか（左・右・設定リセット用の3つ） |
+| [build.yaml](../build.yaml) | 何をビルドするか（左・右の普段用とゲーム用、設定リセット用。左には ZMK Studio 入り） |
 | [.github/workflows/build.yml](../.github/workflows/build.yml) | GitHub Actions でビルドする設定 |
 | [config/west.yml](../config/west.yml) | 使う ZMK の版（コミットで固定） |
 | [config/phantom60plus.keymap](../config/phantom60plus.keymap) | キーマップ（レイヤーとノブの割り当て） |
@@ -16,6 +16,7 @@
 | [boards/shields/phantom60plus/](../boards/shields/phantom60plus/) | キーボード本体の定義（ピン、マトリクス、ノブ、画面） |
 | [zephyr/module.yml](../zephyr/module.yml) | このリポジトリを ZMK のモジュールとして読ませる設定（`boards/` を見つけるため） |
 | [design-src/src/gen_zmk_layout.py](../design-src/src/gen_zmk_layout.py) | キーの並びの定義（`phantom60plus-layouts.dtsi`）を基板の配置データから作るスクリプト |
+| [keymap-drawer/](../keymap-drawer/)、[.github/workflows/draw.yml](../.github/workflows/draw.yml) | キーマップの図 [images/keymap.svg](../images/keymap.svg) を描く設定と、GitHub Actions で描き直す設定 |
 
 ZMK のビルドに使うのは `config/`、`boards/`、`zephyr/`、`build.yaml`、`.github/` です。基板やケースのデータと同じリポジトリに置いていますが、ビルドには影響しません。
 
@@ -75,6 +76,26 @@ KiCad の基板データ（`pcb/left/left.kicad_pcb`、`pcb/right/right.kicad_pc
 ```
 python3 design-src/src/gen_zmk_layout.py
 ```
+
+## ZMK Studio（PC の画面でキー配置を変える）
+
+2026-12-16 に追加。左（PC につなぐ側）のファームウェアに ZMK Studio を入れました。ファームを書き直さずに、ブラウザやアプリの画面でキーの役割を変えられます。
+
+- 使い方: 左を **USB で** PC につなぎ、Chrome などで ZMK Studio のページ（https://zmk.studio/）を開くか、アプリを使う
+- 鍵を開ける: 初めは変更できない状態（ロック）になっています。**Fn を押しながら、左の内側の追加キーのいちばん上**を押すと開きます（`&studio_unlock`）
+- 空きのレイヤーを3つ（extra1〜3）用意してあります。普段は使われず、Studio から中身を入れて使えます
+- Studio で変えた内容は キーボードの中に保存されます。`config/phantom60plus.keymap` には戻らないので、決まったらキーマップのファイルにも書き写しておくと安心です
+- 入れているのは左の普段用とゲーム用の両方。右には入れていません（右はキーの状態を左に送るだけなので不要）
+- ZMK の説明では Bluetooth 経由でも変更できるのは Linux の Web 版とアプリだけとされているので、USB でつないで使う前提にしています
+- 実物ではまだ試していません。ビルドは GitHub Actions で通っています
+
+## キーマップの図（自動で描く）
+
+[images/keymap.svg](../images/keymap.svg) がいまのキーマップの図です（keymap-drawer で作成）。
+
+- `config/*.keymap` を変えて push すると、GitHub Actions（Draw keymap）が図を描き直して、結果を `keymap-drawing` という名前でダウンロードできるようにします。レポの中の図が古いと、実行結果に警告が出ます
+- 自分の PC で描き直すとき: `pip install keymap-drawer==0.23.0` のあと、リポジトリの一番上で `sh keymap-drawer/draw.sh`
+- 表示名の置き換え（`&mo SYS` を「Fn」と書くなど）は [keymap-drawer/config.yaml](../keymap-drawer/config.yaml) にあります
 
 ## ファームウェアの入手と書き込み
 

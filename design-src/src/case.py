@@ -138,7 +138,7 @@ for half in ('left', 'right'):
     if half in SPLITS:
         scad += SPLIT.format(**SPLITS[half])
         jobs = {f'case_{half}_part1_controller': PARTS['a'], f'case_{half}_part2_outer': PARTS['b'],
-                f'case_{half}_assembled_check': PARTS['whole']}
+                f'case_{half}_onepiece': PARTS['whole']}  # one piece, for a print service (too big for Ender 3)
     lib = os.path.join(OUT, f'case_{half}.scad')
     open(lib, 'w').write(scad + '\n// render one part: see the case_' + half + '_*.scad files\n')
     for name, call in jobs.items():

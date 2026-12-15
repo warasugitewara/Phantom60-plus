@@ -80,22 +80,30 @@ Mint60 風の 60% 配列を真ん中で左右に分けて、キーを足した�
 | [docs/requirements.md](docs/requirements.md) | 最初の要望メモ | 元の希望を見返すとき |
 | [docs/decisions.md](docs/decisions.md) | 決まったことの一覧 | 仕様を確かめるとき |
 | [docs/BOM.md](docs/BOM.md) | 部品リストと値段の目安 | 部品を買うとき |
+| [docs/ordering.md](docs/ordering.md) | JLCPCB の注文設定、段階に分けた買い物リスト、JLC3DP の素材と目安 | 発注するとき |
+| [docs/assembly.md](docs/assembly.md) | 組み立て手順（はんだ付けの順番、電池の向きの確かめ方） | 組み立てるとき |
 | [docs/pcb-case-README.md](docs/pcb-case-README.md) | 基板とケースの細かい説明、ピン割り当て、未確認事項、作り直す手順 | 組み立てやファームを書くとき |
 | [pcb/left/](pcb/left/), [pcb/right/](pcb/right/) | KiCad の基板データ。`*_gerber.zip` が基板業者に出すファイル | 基板を発注するとき |
-| [case/](case/) | ケースの STL と OpenSCAD の元データ。刷るのは `case_left.stl`、`case_right_part1_controller.stl`、`case_right_part2_outer.stl` | 3D プリントするとき |
+| [case/](case/) | ケースの STL と OpenSCAD の元データ。自分で刷るのは `case_left.stl`、`case_right_part1_controller.stl`、`case_right_part2_outer.stl`。印刷サービス用に右の一体版 `case_right_onepiece.stl` もある | 3D プリントするとき |
 | [case/tilt/](case/tilt/) | 傾斜の脚。角度ごとに左1本・右2本（例: 5度なら `legs_*_5deg.stl` の3本） | 傾斜を付けるとき |
 | [images/](images/) | 完成イメージ、配列の叩き台、傾斜の比較図。`finished_scene.scad` は完成イメージの元データ | 見た目を見るとき |
 | [design-src/](design-src/) | 基板・ケース・脚を作り直すためのスクリプトと自作フットプリント | 設計を変えるとき |
-| [docs/zmk.md](docs/zmk.md) | ZMK の設定の説明（ボードの指定、ピン、仮のキーマップ、書き込み方、ゲーム向けの設定） | ファームを触るとき |
+| [docs/zmk.md](docs/zmk.md) | ZMK の設定の説明（ボードの指定、ピン、仮のキーマップ、書き込み方、ゲーム向けの設定、ZMK Studio） | ファームを触るとき |
 | [config/](config/), [boards/](boards/), [build.yaml](build.yaml) | ZMK の設定一式（キーマップは `config/`、キーボードの定義は `boards/`）。GitHub Actions でビルドされる | キーマップを変えるとき |
 
 ## 作るときの流れ（予定）
 
 1. 未確認事項を確かめる（[一覧](docs/pcb-case-README.md#まだ確かめていないこと作る前に確認)）
-2. 基板（`pcb/*/*_gerber.zip`）と部品（[docs/BOM.md](docs/BOM.md)）を注文する
+2. 基板（`pcb/*/*_gerber.zip`）と部品（[docs/BOM.md](docs/BOM.md)）を注文する。設定と順番は [docs/ordering.md](docs/ordering.md)
 3. ケースを試し刷りして、右のアリ溝のはまり具合を確かめる
-4. はんだ付け（XIAO、電源スイッチ、電池コネクタ、画面ソケット、ダイオード、ホットスワップソケット）
+4. はんだ付け（手順は [docs/assembly.md](docs/assembly.md)）
 5. ZMK の設定（キーの役割、レイヤー、ノブ、画面）
+
+## キーマップ（仮）
+
+![キーマップ](images/keymap.svg)
+
+キーマップを変えると、GitHub Actions がこの図を描き直します。ZMK Studio を使うと、左を USB でつないで画面からキーの役割を変えられます（[docs/zmk.md](docs/zmk.md)）。
 
 ピン割り当ては [docs/pcb-case-README.md](docs/pcb-case-README.md#ピン割り当てzmk-用col2row) にあります。ZMK の設定は骨組みができていて、GitHub Actions で左右のビルドが通ります（キーマップは仮。[docs/zmk.md](docs/zmk.md)）。
 
