@@ -1,0 +1,13 @@
+file_format: "1"
+id: phantom60plus
+name: Phantom60+
+type: shield
+url: https://github.com/warasugitewara/Phantom60-plus
+requires: [seeed_xiao]
+features:
+  - keys
+  - encoder
+  - display
+siblings:
+  - phantom60plus_left
+  - phantom60plus_right
