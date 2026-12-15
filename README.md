@@ -86,6 +86,8 @@ Mint60 風の 60% 配列を真ん中で左右に分けて、キーを足した�
 | [case/tilt/](case/tilt/) | 傾斜の脚。角度ごとに左1本・右2本（例: 5度なら `legs_*_5deg.stl` の3本） | 傾斜を付けるとき |
 | [images/](images/) | 完成イメージ、配列の叩き台、傾斜の比較図。`finished_scene.scad` は完成イメージの元データ | 見た目を見るとき |
 | [design-src/](design-src/) | 基板・ケース・脚を作り直すためのスクリプトと自作フットプリント | 設計を変えるとき |
+| [docs/zmk.md](docs/zmk.md) | ZMK の設定の説明（ボードの指定、ピン、仮のキーマップ、書き込み方） | ファームを触るとき |
+| [config/](config/), [boards/](boards/), [build.yaml](build.yaml) | ZMK の設定一式（キーマップは `config/`、キーボードの定義は `boards/`）。GitHub Actions でビルドされる | キーマップを変えるとき |
 
 ## 作るときの流れ（予定）
 
@@ -95,7 +97,7 @@ Mint60 風の 60% 配列を真ん中で左右に分けて、キーを足した�
 4. はんだ付け（XIAO、電源スイッチ、電池コネクタ、画面ソケット、ダイオード、ホットスワップソケット）
 5. ZMK の設定（キーの役割、レイヤー、ノブ、画面）
 
-ピン割り当ては [docs/pcb-case-README.md](docs/pcb-case-README.md#ピン割り当てzmk-用col2row) にあります。ZMK の設定ファイルはまだありません。
+ピン割り当ては [docs/pcb-case-README.md](docs/pcb-case-README.md#ピン割り当てzmk-用col2row) にあります。ZMK の設定は骨組みができていて、GitHub Actions で左右のビルドが通ります（キーマップは仮。[docs/zmk.md](docs/zmk.md)）。
 
 ## ライセンス
 

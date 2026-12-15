@@ -4,11 +4,15 @@ on:
   push:
     paths:
       - "config/**"
+      - "boards/**"
+      - "zephyr/**"
       - "build.yaml"
       - ".github/workflows/build.yml"
   pull_request:
     paths:
       - "config/**"
+      - "boards/**"
+      - "zephyr/**"
       - "build.yaml"
       - ".github/workflows/build.yml"
   workflow_dispatch:

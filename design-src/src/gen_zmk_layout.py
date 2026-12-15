@@ -1,6 +1,6 @@
 """Write the ZMK matrix transform and physical layout from build/<half>.json.
 
-Output: config/boards/shields/phantom60plus/phantom60plus-layouts.dtsi (repo root relative)
+Output: boards/shields/phantom60plus/phantom60plus-layouts.dtsi (repo root relative)
 Key order (= keymap binding order): visual rows top to bottom; in each row the left half
 left to right, then the right half left to right. Encoder push keys sit at the knob position.
 Run from the repo root:  python3 design-src/src/gen_zmk_layout.py
@@ -10,7 +10,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BUILD = os.path.join(HERE, '..', 'build')
-OUT = os.path.join(HERE, '..', '..', 'config', 'boards', 'shields', 'phantom60plus',
+OUT = os.path.join(HERE, '..', '..', 'boards', 'shields', 'phantom60plus',
                    'phantom60plus-layouts.dtsi')
 U = 19.0
 LEFT_COLS = 7          # right half matrix columns start after the left half's 7 columns
