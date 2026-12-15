@@ -1,0 +1,3 @@
+(version 1)
+(rule "one spoke is enough for GND pads with a track"
+  (constraint min_resolved_spokes (min 1)))

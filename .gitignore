@@ -1,0 +1,18 @@
+# design-src の作業用の出力（できたものは pcb/ と case/ にコピーして入れる）
+design-src/out/
+design-src/render/
+design-src/build/*.dsn
+design-src/build/*.ses
+design-src/build/*_unrouted.kicad_pcb
+
+# KiCad の一時ファイル
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+_autosave-*
+
+# その他
+__pycache__/
+*.pyc
+.DS_Store
