@@ -2,7 +2,7 @@
 
 - マイコン: XIAO nRF52840 Plus（nRF54L15 は ZMK 未対応のため見送り）
 - ファームウェア: ZMK（提案、配列や役割はあとから変更可）
-- キースイッチ: Kailh Choc V2 ホットスワップ
+- キースイッチ: Kailh Choc V2 ホットスワップ。使う予定は Kailh Purple Iris（CPG1353S01D01-21、静音、Choc V2 互換）。公式図面 PDF: https://files.keeb.supply/products/purple-iris-low-profile-switches/PurpleIris-CPG1353S01D01-21.pdf（Kailh の資料、このレポのライセンスの対象外）
 - キー間隔: 19mm（Mint60 と同じ）
 - 電池表示: nice!view を左右に1枚ずつ
 - 配列: Mint60 風（数字段は変えない）
