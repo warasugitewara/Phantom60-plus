@@ -1,0 +1,119 @@
+/*
+ * Phantom60+ : parts shared by both halves.
+ *
+ * Board: xiao_ble//zmk (Seeed XIAO nRF52840).
+ * The XIAO nRF52840 Plus is electrically the same board with nine extra pads
+ * (D11-D19) on the back. ZMK's Zephyr (4.1) has no Plus board yet, so the extra
+ * pads are mapped here with the same name and numbering that newer upstream
+ * Zephyr uses (boards/seeed/xiao_nrf52840_plus, node label xiao_plus_d).
+ * When ZMK gets a Plus board, delete the xiao_plus_d node below and switch the board.
+ *
+ * Matrix: COL2ROW (column -> switch -> diode anode, cathode -> row), 6 rows.
+ * Left 7 columns, right 8 columns (the right half uses col-offset = 7).
+ * Pin assignment: docs/pcb-case-README.md "ピン割り当て".
+ */
+
+#include <dt-bindings/zmk/matrix_transform.h>
+#include "phantom60plus-layouts.dtsi"
+
+/ {
+    /* Extra pads of the XIAO nRF52840 Plus, index = pad name (D11 -> 11). */
+    xiao_plus_d: xiao_plus_connector {
+        compatible = "seeed,xiao-gpio";  /* same nexus binding as xiao_d */
+        #gpio-cells = <2>;
+        gpio-map-mask = <0xffffffff 0xffffffc0>;
+        gpio-map-pass-thru = <0 0x3f>;
+        gpio-map
+            = <11 0 &gpio0 15 0>    /* D11 ROW0 */
+            , <12 0 &gpio0 19 0>    /* D12 ROW1 */
+            , <13 0 &gpio1 1 0>     /* D13 ROW2 */
+            , <14 0 &gpio0 9 0>     /* D14 ROW5 (NFC1) */
+            , <15 0 &gpio0 10 0>    /* D15 COL7, right only (NFC2) */
+            , <17 0 &gpio1 3 0>     /* D17 encoder B */
+            , <18 0 &gpio1 5 0>     /* D18 ROW3 */
+            , <19 0 &gpio1 7 0>     /* D19 ROW4 */
+            ;
+    };
+
+    chosen {
+        zmk,kscan = &kscan0;
+        zmk,physical-layout = &default_layout;
+    };
+
+    kscan0: kscan {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        row-gpios
+            = <&xiao_plus_d 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* ROW0 */
+            , <&xiao_plus_d 12 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* ROW1 */
+            , <&xiao_plus_d 13 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* ROW2 */
+            , <&xiao_plus_d 18 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* ROW3 */
+            , <&xiao_plus_d 19 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* ROW4 */
+            , <&xiao_plus_d 14 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* ROW5: side keys, knob push, overflow */
+            ;
+        /* col-gpios are set in the _left / _right overlays */
+    };
+
+    left_encoder: left_encoder {
+        compatible = "alps,ec11";
+        a-gpios = <&xiao_d 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&xiao_plus_d 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <80>;
+        status = "disabled";
+    };
+
+    right_encoder: right_encoder {
+        compatible = "alps,ec11";
+        a-gpios = <&xiao_d 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        b-gpios = <&xiao_plus_d 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+        steps = <80>;
+        status = "disabled";
+    };
+
+    sensors: sensors {
+        compatible = "zmk,keymap-sensors";
+        sensors = <&left_encoder &right_encoder>;
+        triggers-per-rotation = <20>;
+    };
+};
+
+/* D14 / D15 are the NFC antenna pins; use them as plain GPIOs (NFC is not used). */
+&uicr {
+    nfct-pins-as-gpios;
+};
+
+/* D4 / D5 are matrix columns, so the default I2C on those pins must be off. */
+&xiao_i2c {
+    status = "disabled";
+};
+
+/*
+ * nice!view: SCK = D8 (P1.13), MOSI = D10 (P1.15), CS = D9 (P1.14).
+ * The board's default SPI pins put MISO on D9, so use our own pin set without MISO.
+ */
+&pinctrl {
+    spi2_nice_view_default: spi2_nice_view_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 1, 13)>,
+                    <NRF_PSEL(SPIM_MOSI, 1, 15)>;
+        };
+    };
+    spi2_nice_view_sleep: spi2_nice_view_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 1, 13)>,
+                    <NRF_PSEL(SPIM_MOSI, 1, 15)>;
+            low-power-enable;
+        };
+    };
+};
+
+nice_view_spi: &xiao_spi {
+    status = "okay";
+    compatible = "nordic,nrf-spim";
+    pinctrl-0 = <&spi2_nice_view_default>;
+    pinctrl-1 = <&spi2_nice_view_sleep>;
+    pinctrl-names = "default", "sleep";
+    cs-gpios = <&xiao_d 9 GPIO_ACTIVE_HIGH>;
+};

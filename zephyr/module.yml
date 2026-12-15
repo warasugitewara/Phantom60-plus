@@ -1,0 +1,5 @@
+# Makes this repository a ZMK module, so the Phantom60+ shield in boards/ is found.
+name: phantom60plus
+build:
+  settings:
+    board_root: .

@@ -1,0 +1,13 @@
+# Firmware built by GitHub Actions (.github/workflows/build.yml).
+# board xiao_ble//zmk = Seeed XIAO nRF52840 (the Plus is the same chip; its extra pads are set in the shield).
+---
+include:
+  - board: xiao_ble//zmk
+    shield: phantom60plus_left nice_view
+    artifact-name: phantom60plus_left
+  - board: xiao_ble//zmk
+    shield: phantom60plus_right nice_view
+    artifact-name: phantom60plus_right
+  - board: xiao_ble//zmk
+    shield: settings_reset
+    artifact-name: settings_reset
